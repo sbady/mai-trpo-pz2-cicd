@@ -9,7 +9,7 @@ def total_minutes(blocks: list[int]) -> int:
 
 
 def split_minutes(minutes: int) -> tuple[int, int]:
-    """Разложить длительность на полные часы и остаток минут."""
+    """Разложить длительность на полные часы и остаток минут. Пример: 95 минут = 1 час 35 минут."""
     return divmod(total_minutes([minutes]), 60)
 
 
