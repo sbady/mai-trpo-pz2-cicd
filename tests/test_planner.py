@@ -26,5 +26,13 @@ class SplitMinutesTests(unittest.TestCase):
             planner.split_minutes(-1)
 
 
+class FormatMinutesTests(unittest.TestCase):
+    def test_formats_duration(self):
+        self.assertEqual(planner.format_minutes(95), "1:35")
+
+    def test_zero_pads_remaining_minutes(self):
+        self.assertEqual(planner.format_minutes(5), "0:05")
+
+
 if __name__ == "__main__":
     unittest.main()
