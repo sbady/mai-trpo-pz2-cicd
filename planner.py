@@ -11,3 +11,9 @@ def total_minutes(blocks: list[int]) -> int:
 def split_minutes(minutes: int) -> tuple[int, int]:
     """Разложить длительность на полные часы и остаток минут."""
     return divmod(total_minutes([minutes]), 60)
+
+
+def format_minutes(minutes: int) -> str:
+    """Показать длительность в формате часы:минуты."""
+    hours, remainder = split_minutes(minutes)
+    return f"{hours}:{remainder:02d}"
