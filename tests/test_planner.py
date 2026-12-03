@@ -1,5 +1,7 @@
 import unittest
 
+import planner
+
 from planner import total_minutes
 
 
@@ -13,6 +15,15 @@ class TotalMinutesTests(unittest.TestCase):
     def test_rejects_negative_duration(self):
         with self.assertRaises(ValueError):
             total_minutes([25, -1])
+
+
+class SplitMinutesTests(unittest.TestCase):
+    def test_splits_hours_and_minutes(self):
+        self.assertEqual(planner.split_minutes(95), (1, 35))
+
+    def test_rejects_negative_duration(self):
+        with self.assertRaises(ValueError):
+            planner.split_minutes(-1)
 
 
 if __name__ == "__main__":
